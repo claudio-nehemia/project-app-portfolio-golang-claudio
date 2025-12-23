@@ -1,0 +1,38 @@
+{{define "content"}}
+<section class="about-page">
+    <div class="container">
+        <h1>About Me</h1>
+        
+        {{if .User}}
+        <div class="about-content">
+            {{if .User.AvatarURL}}
+            <div class="avatar">
+                <img src="{{.User.AvatarURL}}" alt="{{.User.Name}}">
+            </div>
+            {{end}}
+            
+            <div class="bio">
+                <h2>{{.User.Name}}</h2>
+                <p class="email">{{.User.Email}}</p>
+                <p class="bio-text">{{.User.Bio}}</p>
+                
+                <div class="social-links">
+                    {{if .User.GithubURL}}
+                    <a href="{{.User.GithubURL}}" target="_blank" class="btn">
+                        GitHub Profile
+                    </a>
+                    {{end}}
+                    {{if .User.LinkedinURL}}
+                    <a href="{{.User.LinkedinURL}}" target="_blank" class="btn">
+                        LinkedIn Profile
+                    </a>
+                    {{end}}
+                </div>
+            </div>
+        </div>
+        {{else}}
+        <p>No user information available.</p>
+        {{end}}
+    </div>
+</section>
+{{end}}

@@ -1,0 +1,41 @@
+{{define "content"}}
+<section class="projects-page">
+    <div class="container">
+        <h1>All Projects</h1>
+        
+        <div class="projects-grid">
+            {{range .Projects}}
+            <div class="project-card">
+                {{if .ImageURL}}
+                <div class="project-image">
+                    <img src="{{.ImageURL}}" alt="{{.Title}}">
+                </div>
+                {{end}}
+                <div class="project-info">
+                    <h3>{{.Title}}</h3>
+                    <p>{{.Description}}</p>
+                    <p class="project-dates">
+                        <small>{{.StartDate}} - {{.EndDate}}</small>
+                    </p>
+                    <div class="tech-stack">
+                        <strong>Tech Stack:</strong> {{.TechStack}}
+                    </div>
+                    <div class="project-links">
+                        {{if .GithubURL}}
+                        <a href="{{.GithubURL}}" target="_blank" class="btn btn-sm">GitHub</a>
+                        {{end}}
+                        {{if .ProjectURL}}
+                        <a href="{{.ProjectURL}}" target="_blank" class="btn btn-sm">Live Demo</a>
+                        {{end}}
+                    </div>
+                </div>
+            </div>
+            {{else}}
+            <div class="empty-state">
+                <p>No projects available yet.</p>
+            </div>
+            {{end}}
+        </div>
+    </div>
+</section>
+{{end}}

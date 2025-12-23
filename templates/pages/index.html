@@ -1,0 +1,53 @@
+{{define "content"}}
+<section class="hero">
+    <div class="container">
+        <div class="hero-content">
+            {{if .User}}
+            <h1>Hi, I'm {{.User.Name}}</h1>
+            <p class="lead">{{.User.Bio}}</p>
+            <div class="hero-links">
+                {{if .User.GithubURL}}
+                <a href="{{.User.GithubURL}}" target="_blank" class="btn">GitHub</a>
+                {{end}}
+                {{if .User.LinkedinURL}}
+                <a href="{{.User.LinkedinURL}}" target="_blank" class="btn">LinkedIn</a>
+                {{end}}
+            </div>
+            {{else}}
+            <h1>Welcome to My Portfolio</h1>
+            <p class="lead">Full Stack Developer</p>
+            {{end}}
+        </div>
+    </div>
+</section>
+
+<section class="projects-preview">
+    <div class="container">
+        <h2>Recent Projects</h2>
+        <div class="projects-grid">
+            {{range .Projects}}
+            <div class="project-card">
+                {{if .ImageURL}}
+                <img src="{{.ImageURL}}" alt="{{.Title}}">
+                {{end}}
+                <h3>{{.Title}}</h3>
+                <p>{{.Description}}</p>
+                <div class="tech-stack">
+                    <span class="badge">{{.TechStack}}</span>
+                </div>
+                <div class="project-links">
+                    {{if .GithubURL}}
+                    <a href="{{.GithubURL}}" target="_blank">View Code</a>
+                    {{end}}
+                    {{if .ProjectURL}}
+                    <a href="{{.ProjectURL}}" target="_blank">Live Demo</a>
+                    {{end}}
+                </div>
+            </div>
+            {{else}}
+            <p>No projects yet.</p>
+            {{end}}
+        </div>
+    </div>
+</section>
+{{end}}
